@@ -1,0 +1,307 @@
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Coffee, Flame, Utensils, Award, Star, SlidersHorizontal, Info, Plus } from "lucide-react";
+import { 
+  COFFEE_MENU, 
+  NON_COFFEE_LATTE_FRAPPE, 
+  FOOD_RICE_MEALS, 
+  PASTRIES, 
+  SNACKS, 
+  ADDONS, 
+  SIGNATURE_ITEMS, 
+  MenuItem 
+} from "../data";
+import { useCart } from "../context/CartContext";
+
+export default function Menu() {
+  const { setSelectedItemToConfigure } = useCart();
+  const [activeCategory, setActiveCategory] = useState<"signatures" | "coffee" | "non-coffee" | "meals" | "pastries" | "snacks">("signatures");
+  const [coffeeTempFilter, setCoffeeTempFilter] = useState<"all" | "hot" | "cold">("all");
+
+  const categories = [
+    { id: "signatures", label: "Specials", icon: <Award className="w-4 h-4" /> },
+    { id: "coffee", label: "Coffee", icon: <Coffee className="w-4 h-4" /> },
+    { id: "non-coffee", label: "Latte & Frappe", icon: <Flame className="w-4 h-4" /> },
+    { id: "meals", label: "Rice Meals", icon: <Utensils className="w-4 h-4" /> },
+    { id: "pastries", label: "Pastries", icon: <SlidersHorizontal className="w-4 h-4" /> },
+    { id: "snacks", label: "Snacks", icon: <SlidersHorizontal className="w-4 h-4" /> },
+  ] as const;
+
+  const renderRatingStars = (rating: number = 4.8) => {
+    return (
+      <div className="flex items-center gap-1 bg-black/45 backdrop-blur-md px-2 py-1 rounded-full border border-white/10">
+        <Star className="w-3 h-3 text-caramel-light fill-current" />
+        <span className="font-mono text-[9px] text-[#faf6f0] font-bold mt-[-1px]">{rating.toFixed(1)}</span>
+      </div>
+    );
+  };
+
+  const getFilteredItems = (): MenuItem[] => {
+    switch (activeCategory) {
+      case "signatures":
+        return SIGNATURE_ITEMS;
+      case "coffee":
+        return COFFEE_MENU.filter(item => {
+          if (coffeeTempFilter === "all") return true;
+          if (coffeeTempFilter === "hot" && item.priceWithOption?.hot) return true;
+          if (coffeeTempFilter === "cold" && item.priceWithOption?.cold) return true;
+          return false;
+        });
+      case "non-coffee":
+        return NON_COFFEE_LATTE_FRAPPE;
+      case "meals":
+        return FOOD_RICE_MEALS;
+      case "pastries":
+        return PASTRIES;
+      case "snacks":
+        return SNACKS;
+    }
+  };
+
+  const activeItems = getFilteredItems();
+
+  return (
+    <section 
+      id="menu" 
+      className="relative py-24 sm:py-32 bg-cream-light text-espresso overflow-hidden"
+    >
+      {/* Background subtle spotlights matching light luxury styling */}
+      <div className="absolute top-[20%] right-[-10%] w-[45rem] h-[45rem] bg-caramel/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-[20%] left-[-10%] w-[45rem] h-[45rem] bg-forest/8 rounded-full blur-[160px] pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header Block */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <span className="font-mono text-[10px] tracking-[0.25em] text-caramel uppercase bg-caramel/10 border border-caramel/20 px-4.5 py-1.5 rounded-full inline-block mb-3.5">
+            Artisanal Offerings
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5 text-[#110603]">
+            Curated Culinary & Brew
+          </h2>
+          <p className="text-sm text-gray-600 font-light leading-relaxed">
+            Sip premium micro-lot roasts, explore our dynamic hand-crafted iced lattes, or treat yourself to delicious baked pastries and warm rice meals cooked to pair together.
+          </p>
+        </div>
+
+        {/* Tab Selection Filter System */}
+        <div className="flex justify-center mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-cream-medium/50 rounded-full border border-cream-dark/45 max-w-4xl shadow-sm backdrop-blur-md">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setCoffeeTempFilter("all");
+                }}
+                className={`relative flex items-center gap-2 px-4.5 py-2.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 cursor-pointer ${
+                  activeCategory === cat.id
+                    ? "text-[#fff] font-bold"
+                    : "text-gray-600 hover:text-espresso hover:bg-cream-medium/30"
+                }`}
+              >
+                {activeCategory === cat.id && (
+                  <motion.div
+                    layoutId="activeMenuTab"
+                    className="absolute inset-0 bg-espresso rounded-full -z-10 shadow-md"
+                    transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                  />
+                )}
+                <span className="scale-90">{cat.icon}</span>
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Coffee Temp Filters Sub-Bar (only displays when 'coffee' category active) */}
+        {activeCategory === "coffee" && (
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex justify-center gap-2 mb-10 mt-[-16px]"
+          >
+            {(["all", "hot", "cold"] as const).map((temp) => (
+              <button
+                key={temp}
+                onClick={() => setCoffeeTempFilter(temp)}
+                className={`px-4 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-widest border transition-all cursor-pointer ${
+                  coffeeTempFilter === temp
+                    ? "bg-caramel/10 border-caramel text-caramel font-bold"
+                    : "bg-transparent border-[#eee5db] text-gray-500 hover:text-espresso hover:border-gray-300"
+                }`}
+              >
+                {temp} Coffee
+              </button>
+            ))}
+          </motion.div>
+        )}
+
+        {/* Main Menu Grid Area */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[400px]"
+        >
+          <AnimatePresence mode="popLayout">
+            {activeItems.map((item, idx) => (
+              <motion.div
+                layout
+                key={item.id}
+                initial={{ opacity: 0, scale: 0.96, y: 15 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                className="group relative flex flex-col h-full bg-white/50 glass rounded-3xl overflow-hidden border border-[#eee5db] hover:border-caramel/40 hover:shadow-xl hover:shadow-[#2C1E1B]/5 transition-all duration-300 card-shadow"
+              >
+                {/* Product Image Window with dynamic badges and tags */}
+                <div className="relative h-60 w-full overflow-hidden bg-[#e0d9cf]">
+                  {/* Subtle glare sweep overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent rotate-45 transform translate-y-full group-hover:translate-y-[-100%] transition-transform duration-1000 ease-in-out z-10 pointer-events-none" />
+                  
+                  {/* Hot Steam Animation Container over coffee cards */}
+                  {((activeCategory === "coffee" && item.priceWithOption?.hot) || item.id === "sig-spanish" || item.id === "sig-studio-blend") && (
+                    <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex gap-1 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                      <div className="w-1.5 h-7 rounded-full bg-cream-light/30 animate-steam-1" />
+                      <div className="w-1.5 h-10 rounded-full bg-cream-light/35 animate-steam-2" />
+                      <div className="w-1.5 h-6 rounded-full bg-cream-light/25 animate-steam-3" />
+                    </div>
+                  )}
+
+                  {/* Dark photo vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a110e]/40 via-transparent to-transparent z-10" />
+
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                    referrerPolicy="no-referrer"
+                  />
+
+                  {/* Badges Float Layout */}
+                  <div className="absolute top-4 left-4 right-4 flex justify-between items-start z-20">
+                    {/* Rating Badge */}
+                    {renderRatingStars(item.rating || 4.7)}
+
+                    {/* Popular Tag */}
+                    {(item.isPopular) && (
+                      <span className="flex items-center gap-1 bg-forest/95 backdrop-blur-md border border-white/10 text-cream-light px-3 py-1 rounded-full font-mono text-[9px] font-bold tracking-widest uppercase shadow-md animate-pulse">
+                        Signature
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Card Info Box */}
+                <div className="flex-grow p-6 flex flex-col justify-between text-left">
+                  <div>
+                    {/* Category indicator & Title */}
+                    <div className="flex justify-between items-baseline mb-2">
+                      <h3 className="font-display text-base font-bold text-espresso group-hover:text-caramel transition-colors duration-300">
+                        {item.name}
+                      </h3>
+                    </div>
+
+                    {/* Brief Appetizer Description */}
+                    {item.description && (
+                      <p className="text-xs text-gray-500 font-light leading-relaxed mb-5">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Layout Options Selector & PRICING details */}
+                  <div className="pt-4 border-t border-[#eee5db] flex items-center justify-between">
+                    <div>
+                      <p className="font-mono text-[9px] text-gray-500 uppercase tracking-widest leading-none">
+                        Pricing Tier
+                      </p>
+                      
+                      {/* Price Render Flow based on available keys */}
+                      <div className="mt-2 flex items-baseline gap-2 text-espresso font-display">
+                        {item.price ? (
+                          <span className="text-lg font-bold text-caramel">
+                            ₱{item.price}
+                          </span>
+                        ) : item.priceWithOption ? (
+                          <div className="flex flex-col gap-1">
+                            {/* Ala Carte vs Regular Pricing */}
+                            {item.priceWithOption.alaCarte && (
+                              <span className="text-xs text-gray-600 flex items-center gap-1">
+                                <span className="font-mono text-[8px] opacity-65">À La Carte:</span> 
+                                <span className="font-bold text-caramel text-sm">₱{item.priceWithOption.alaCarte}</span>
+                              </span>
+                            )}
+                            {item.priceWithOption.regular && (
+                              <span className="text-xs text-gray-600 flex items-center gap-1">
+                                <span className="font-mono text-[8px] opacity-65">Regular Meal:</span> 
+                                <span className="font-bold text-caramel text-sm">₱{item.priceWithOption.regular}</span>
+                              </span>
+                            )}
+                            
+                            {/* Hot vs Cold Pricing */}
+                            {item.priceWithOption.hot && (
+                              <span className="text-xs text-gray-600 flex items-baseline gap-1">
+                                <span className="font-mono text-[8px] opacity-65">Hot:</span> 
+                                <span className="font-bold text-espresso text-xs">₱{item.priceWithOption.hot}</span>
+                                {item.priceWithOption.cold && (
+                                  <>
+                                    <span className="text-[9px] opacity-35 mx-0.5">/</span>
+                                    <span className="font-mono text-[8px] opacity-65">Cold:</span> 
+                                    <span className="font-bold text-caramel text-xs">₱{item.priceWithOption.cold}</span>
+                                  </>
+                                )}
+                              </span>
+                            )}
+
+                            {/* Default Single Tempered Cold */}
+                            {!item.priceWithOption.hot && item.priceWithOption.cold && !item.priceWithOption.alaCarte && (
+                              <span className="text-xs text-espresso flex items-center gap-1.5">
+                                <span className="font-mono text-[8px] opacity-65">Cold-Only:</span> 
+                                <span className="font-bold text-caramel text-sm">₱{item.priceWithOption.cold}</span>
+                              </span>
+                            )}
+
+                            {/* Small vs Large Pricing for Fries/Snacks */}
+                            {item.priceWithOption.small && (
+                              <span className="text-xs text-gray-600 flex items-baseline gap-1">
+                                <span className="font-mono text-[8px] opacity-65">S/M:</span> 
+                                <span className="font-bold text-espresso text-xs">₱{item.priceWithOption.small}</span>
+                                {item.priceWithOption.large && (
+                                  <>
+                                    <span className="text-[9px] opacity-35 mx-0.5">/</span>
+                                    <span className="font-mono text-[8px] opacity-65">L:</span> 
+                                    <span className="font-bold text-caramel text-xs">₱{item.priceWithOption.large}</span>
+                                  </>
+                                )}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-[10px] text-gray-400 font-mono italic">
+                            Seasonally Brewed
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Interactive Accent UI Action Button */}
+                    <button 
+                      onClick={() => setSelectedItemToConfigure(item)}
+                      aria-label={`Customize ${item.name}`}
+                      className="flex items-center justify-center w-9 h-9 rounded-full bg-cream-medium/60 hover:bg-espresso hover:text-white text-espresso transition-all duration-300 border border-cream-dark/50 hover:border-espresso cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+
+      </div>
+    </section>
+  );
+}

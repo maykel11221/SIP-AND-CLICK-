@@ -1,0 +1,549 @@
+// Structured data for Sip & Click: A Studio Café
+import cafeGroup1 from "./assets/images/cafe_group_1_1779866370506.png";
+import cafeGroup2 from "./assets/images/cafe_group_2_1779866390361.png";
+import cafeGroup3 from "./assets/images/cafe_group_3_1779866405458.png";
+
+export interface MenuItem {
+  id: string;
+  name: string;
+  description?: string;
+  price?: number; // for simple pricing
+  priceWithOption?: {
+    single?: number;
+    alaCarte?: number;
+    regular?: number;
+    hot?: number;
+    cold?: number;
+    small?: number;
+    large?: number;
+  };
+  image: string;
+  rating?: number;
+  isPopular?: boolean;
+}
+
+export interface AddOn {
+  id: string;
+  name: string;
+  price: number;
+  category: "meal" | "drink" | "coffee";
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  avatar: string;
+  feedback: string;
+  rating: number;
+}
+
+export interface StudioFeature {
+  id: string;
+  title: string;
+  description: string;
+  icon: string; // Lucide icon name
+  image: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  url: string;
+  caption: string;
+  category: "coffee" | "interior" | "creators" | "dessert";
+}
+
+export const SIGNATURE_ITEMS: MenuItem[] = [
+  {
+    id: "sig-spanish",
+    name: "Spanish Latte",
+    description: "Rich and silky signature espresso blended with sweet textured milk, a creator favorite.",
+    priceWithOption: { hot: 95, cold: 120 },
+    image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=800",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "sig-matcha-fusion",
+    name: "Matcha Espresso Fusion",
+    description: "Premium ceremonial green tea layered elegantly with a fresh shot of smooth house espresso.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=800",
+    rating: 4.8,
+    isPopular: true
+  },
+  {
+    id: "sig-cold-brew",
+    name: "Caramel Cold Brew",
+    description: "Slow, 18-hour cold steeped premium coffee topped with handcrafted sweet caramel cream foam.",
+    price: 125,
+    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=800",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "sig-croffles",
+    name: "Signature Croffles",
+    description: "Flaky French croissant pressed into warm golden waffles, glazed with organic maple syrup and whipped cream.",
+    price: 110,
+    image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=800",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "sig-studio-blend",
+    name: "Signature Studio Blend",
+    description: "Artisanal double shot formulate with warm wildflower honey, steamed oat milk, and a dusting of lavender.",
+    price: 135,
+    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=800",
+    rating: 5.0,
+    isPopular: true
+  }
+];
+
+export const COFFEE_MENU: MenuItem[] = [
+  {
+    id: "c-americano",
+    name: "Americano",
+    description: "Bold double-shot espresso combined with pure hot or ice-chilled water.",
+    priceWithOption: { hot: 79, cold: 89 },
+    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "c-caramel-mac",
+    name: "Caramel Macchiato",
+    description: "Silky steamed milk marked with espresso, sweetened with vanilla syrup and topped with rich caramel drizzle.",
+    priceWithOption: { hot: 95, cold: 125 },
+    image: "https://images.unsplash.com/photo-1485808191679-5f63bb34251a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "c-salted-caramel",
+    name: "Salted Caramel Macchiato",
+    description: "A decadent twist of house espresso balanced with specialty premium sea salt and rich warm caramel caramel.",
+    priceWithOption: { hot: 95, cold: 125 },
+    image: "https://images.unsplash.com/photo-1570968915860-54d5c301fc9f?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "c-java-chip",
+    name: "Java Chip Cold Coffee",
+    description: "Creamy espresso cold blend with chocolate chips, smooth mocha sauce and chocolate drizzle.",
+    priceWithOption: { cold: 130 },
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "c-spanish-latte",
+    name: "Spanish Latte",
+    description: "A velvety, condensed sweet milk espresso infusion that provides a beautifully sweet kick.",
+    priceWithOption: { hot: 95, cold: 120 },
+    image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9
+  },
+  {
+    id: "c-biscoff-latte",
+    name: "Biscoff Latte",
+    description: "Velvety steamed milk with double espresso infused with speculoos Biscoff biscuit spread and crushed bits.",
+    priceWithOption: { hot: 95, cold: 145 },
+    image: "https://images.unsplash.com/photo-1588243831349-8d7b8f9a9ba4?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "c-dark-chocolate",
+    name: "Dark Chocolate Latte",
+    description: "Intense, deep roasted house espresso paired with premium dark cocoa and velvety textured milk.",
+    priceWithOption: { hot: 109, cold: 130 },
+    image: "https://images.unsplash.com/photo-1606791405792-1004f1718d0c?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "c-white-chocolate",
+    name: "White Chocolate Latte",
+    description: "A luxurious and delicate blend of direct-sourced white chocolate ganache, espresso, and creamy milk.",
+    priceWithOption: { hot: 109, cold: 130 },
+    image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  }
+];
+
+export const NON_COFFEE_LATTE_FRAPPE: MenuItem[] = [
+  {
+    id: "nc-strawberry-frappe",
+    name: "Strawberry Frappe",
+    description: "Creamy, ice-blended fresh strawberries topped with dense house whipped cream and premium red berries syrup.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "nc-biscoff-frappe",
+    name: "Biscoff Frappe",
+    description: "The ultimate creamy specu-treat, blended with speculoos Biscoff cookie spread and generous gourmet cookie crumbs.",
+    price: 149,
+    image: "https://images.unsplash.com/photo-1485808191679-5f63bb34251a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "nc-cookies-cream",
+    name: "Cookies & Cream Frappe",
+    description: "An absolute classic blend of real chocolate cookies, whole organic milk, and rich vanilla-infused cold cream.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "nc-salted-caramel",
+    name: "Salted Caramel Frappe",
+    description: "Buttery, creamy cold-blended caramel with a premium touch of kosher sea salt and whipped crown.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1595981267035-7b04ec84a82d?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "nc-java-chip",
+    name: "Java Chip Frappe",
+    description: "Rich chocolate cookie chips blended with intense dark chocolate sauce, cold cream, and luxury chocolate curls.",
+    price: 149,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "nc-matcha-frappe",
+    name: "Matcha Frappe",
+    description: "Vibrant ceremonial green tea leaves stone-ground and blended iced with pure organic sweet cream.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9
+  },
+  {
+    id: "nc-dark-choc",
+    name: "Dark Chocolate Frappe",
+    description: "Deep, bitter cocoa grounds blended thick with milk and ice, layered with soft chocolate whipped topping.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1606791405792-1004f1718d0c?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "nc-white-choc",
+    name: "White Chocolate Frappe",
+    description: "Delicate, sweet, buttery cold white chocolate blend finished with double vanilla swirl decoration.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "nc-strawberry-matcha",
+    name: "Strawberry Matcha Latte",
+    description: "A captivating layered fusion of fresh crushed cold strawberry purée, sweet milk, and pristine ceremonial matcha.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "nc-strawberry-puree",
+    name: "Strawberry Purée Milk",
+    description: "Rich, luscious house-cooked organic strawberry purée folded with premium grass-fed whole cold milk.",
+    price: 110,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "nc-matcha-latte",
+    name: "Matcha Latte",
+    description: "Ceremonial ground green tea whisked with silky warm milk for a deeply calming focused energy boost.",
+    price: 139,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  }
+];
+
+export const FOOD_RICE_MEALS: MenuItem[] = [
+  {
+    id: "rm-boneless-chicken",
+    name: "Boneless Chicken Meal",
+    description: "Crispy, juicy, hand-breaded boneless chicken thigh, served with gravy and steaming white rice.",
+    priceWithOption: { alaCarte: 130, regular: 149 },
+    image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8,
+    isPopular: true
+  },
+  {
+    id: "rm-chicken-fillet",
+    name: "Premium Chicken Fillet",
+    description: "Tender, succulent marinated chicken breast fillet, pan-seared or crispy fried, served over premium rice.",
+    priceWithOption: { regular: 139 },
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "rm-chicken-nuggets",
+    name: "Golden Chicken Nuggets",
+    description: "Crispy-coated premium breast meat nuggets, fried to golden-brown, paired with honey mustard and rice.",
+    priceWithOption: { alaCarte: 115, regular: 124 },
+    image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=600",
+    rating: 4.5
+  },
+  {
+    id: "rm-chicken-poppers",
+    name: "Sizzling Chicken Poppers",
+    description: "Chunky, bite-sized chicken breast poppers tossed in our signature glaze, served with fresh garlic rice.",
+    priceWithOption: { alaCarte: 109, regular: 119 },
+    image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "rm-hungarian",
+    name: "Hungarian Sausage Rice",
+    description: "Premium smoked Hungarian sausage with coarse black pepper, grilled lightly and served alongside signature sauce and rice.",
+    priceWithOption: { regular: 124 },
+    image: "https://images.unsplash.com/photo-1541248421062-ee6707834b6a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  }
+];
+
+export const PASTRIES: MenuItem[] = [
+  {
+    id: "p-muffins",
+    name: "Muffins (Blueberry / Banana)",
+    description: "Moist, high-domed bakery specialty baked daily with fresh fruit folds and rich brown sugar toppings.",
+    price: 70,
+    image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "p-choco-cookie",
+    name: "Chocolate Chunk Cookie",
+    description: "Our signature chunky cookie packed to the brim with Belgian chocolate pockets and crispy edges.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "p-smores",
+    name: "S'mores Cookie",
+    description: "Chunky chocolate core cookie topped with flame-toasted gooey marshmallow and graham crust crumble.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1558961309-dbdf0003061c?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "p-brownie",
+    name: "Fudge Brownie",
+    description: "An incredibly rich, dense, and chewy triple-chocolate cocoa bar with a shiny paper-crust top.",
+    price: 50,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "p-biscoff",
+    name: "Biscoff Sensation Cookie",
+    description: "Baked cookie featuring Speculoos cookie-butter filling, baked golden-brown and topped with premium Biscoff pieces.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "p-matcha",
+    name: "Matcha White Choco Cookie",
+    description: "Stone-ground matcha cookie infused with milky white chocolate droplets, balancing earthy and sweet perfectly.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "p-triple-choco",
+    name: "Triple Chocolate Cookie",
+    description: "For true cocoa lovers: cocoa powder dough base, stuffed with dark, milk, and white chocolate layers.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  },
+  {
+    id: "p-cookies-cream",
+    name: "Cookies & Cream Cookie",
+    description: "A soft-baked vanilla bean cookie loaded with crushed black cookie chunks and sweet white Hershey cream.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1558961309-dbdf0003061c?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "p-red-velvet",
+    name: "Red Velvet Cream Cookie",
+    description: "Deep red velvet cocoa dough folded with actual sweet cream cheese nuggets for a rich, cakey bite.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1618925250989-13fd36930224?auto=format&fit=crop&q=80&w=600",
+    rating: 4.9,
+    isPopular: true
+  },
+  {
+    id: "p-rocky-road",
+    name: "Rocky Road Cookie",
+    description: "Fudge chocolate cookie loaded with toasted dynamic almonds, miniature marshmallows, and chocolate stars.",
+    price: 43,
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7
+  }
+];
+
+export const SNACKS: MenuItem[] = [
+  {
+    id: "sn-flavored-fries",
+    name: "Sip flavored Fries",
+    description: "Freshly cut golden potatoes tossed in Cheese, BBQ, or rich Sour n' Cream spices.",
+    priceWithOption: { small: 99, large: 159 },
+    image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&q=80&w=600",
+    rating: 4.6
+  },
+  {
+    id: "sn-meaty-fries",
+    name: "Epic Meaty Loaded Fries",
+    description: "Golden fries drowned in warm cheese sauce, dynamic loaded smoked ground meat, and chives.",
+    priceWithOption: { small: 120, large: 170 },
+    image: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8,
+    isPopular: true
+  },
+  {
+    id: "sn-nachos",
+    name: "Classic Overload Nachos",
+    description: "Crispy yellow corn tortilla chips loaded with meat sauce, diced red tomatoes, and cheese drizzle.",
+    priceWithOption: { small: 130, large: 180 },
+    image: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&q=80&w=600",
+    rating: 4.8
+  },
+  {
+    id: "sn-hungarian-overload",
+    name: "Hungarian Overload Sandwich",
+    description: "Fluffy toasted brioche bun with smoked Hungarian sausage, garlic mayo, mustard, onions, and cheese.",
+    price: 99,
+    image: "https://images.unsplash.com/photo-1541248421062-ee6707834b6a?auto=format&fit=crop&q=80&w=600",
+    rating: 4.7,
+    isPopular: true
+  },
+  {
+    id: "sn-hashbrown",
+    name: "Golden Hash Brown",
+    description: "Premium shredded Idaho potatoes compressed and fried to a shatteringly crispy golden shell, fluffy interior.",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1579888944880-92a543662acc?auto=format&fit=crop&q=80&w=600",
+    rating: 4.5
+  }
+];
+
+export const ADDONS: AddOn[] = [
+  // Meal Add-ons
+  { id: "ao-meat", name: "Extra Meat", price: 25, category: "meal" },
+  { id: "ao-sauce", name: "Extra Sauce", price: 15, category: "meal" },
+  { id: "ao-rice", name: "Extra Rice", price: 15, category: "meal" },
+  
+  // Drink Add-ons
+  { id: "ao-shot", name: "Espresso Shot", price: 30, category: "drink" },
+  { id: "ao-spuree", name: "Strawberry Purée", price: 15, category: "drink" },
+  { id: "ao-jelly", name: "Coffee Jelly", price: 10, category: "drink" },
+  { id: "ao-chips", name: "Java Chips", price: 10, category: "drink" },
+  { id: "ao-oreo", name: "Crushed Oreo", price: 15, category: "drink" },
+  
+  // Coffee Add-ons (Explicit)
+  { id: "co-shot", name: "Espresso Shot", price: 30, category: "coffee" },
+  { id: "co-jelly", name: "Coffee Jelly", price: 10, category: "coffee" }
+];
+
+export const REVIEWS: Testimonial[] = [
+  {
+    id: "t1",
+    name: "Arlene Cruz",
+    role: "Full-time Freelance Designer",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120",
+    feedback: "Sip & Click is literally my daily office! The fiber-optic Wi-fi is incredibly fast, and the Spanish Latte gives me that clean creative focus. Having charging outlets everywhere is a lifesaver.",
+    rating: 5
+  },
+  {
+    id: "t2",
+    name: "Mark Jayson Santos",
+    role: "Video Creator & Vlogger",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120",
+    feedback: "Finally, a camera-friendly café designed for creators in Commonwealth! Love editing my color grades here. The natural interior light is gorgeous, and the S'mores cookies are addictive.",
+    rating: 5
+  },
+  {
+    id: "t3",
+    name: "Sofia Eleanor Ramos",
+    role: "NBSC University Student",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=120",
+    feedback: "The coziest studying atmosphere. It has plenty of light, is quiet, and isn't overpopulated since they maintain strict work-friendly areas. Affordable price points on chicken poppers too!",
+    rating: 5
+  },
+  {
+    id: "t4",
+    name: "David Imperial",
+    role: "Remote Software Engineer",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120",
+    feedback: "The espresso extraction here is highly scientific. You can taste the complex notes of caramel in their house blends. Excellent ergonomic desks and a beautiful community of developers.",
+    rating: 5
+  }
+];
+
+export const GALLERY: GalleryItem[] = [
+  {
+    id: "g1",
+    url: cafeGroup1,
+    caption: "Smiles, sweet blends, and Polaroid captures with our creative student community.",
+    category: "creators"
+  },
+  {
+    id: "g2",
+    url: cafeGroup2,
+    caption: "Warm weekend reunions, custom cold lattes, and memorable corner chats of our lovely family.",
+    category: "creators"
+  },
+  {
+    id: "g3",
+    url: cafeGroup3,
+    caption: "Hand hearts, glowing vibes, and delightful coffee pairings at our Commonwealth creative hub.",
+    category: "creators"
+  }
+];
+
+export const WORKSPACE_FEATURES: StudioFeature[] = [
+  {
+    id: "wf-edit",
+    title: "High-Speed Creative Desks",
+    description: "Spacious real oak communal wood desks with robust anti-glare task lamps designed specifically for writers, coders, and digital designers.",
+    icon: "Laptop",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=600"
+  },
+  {
+    id: "wf-meet",
+    title: "Collaborative Meeting Spaces",
+    description: "Ergonomic leather stools and heavy stone tables perfect for brainstorm round-tables and pitching concepts over specialty beans.",
+    icon: "Users",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=600"
+  },
+  {
+    id: "wf-wifi",
+    title: "Dual-Band Gigabit Wi-Fi",
+    description: "Blazing fast 800Mbps fiber networks backboned with enterprise-grade mesh points so your video uploads never fail.",
+    icon: "Wifi",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=600"
+  },
+  {
+    id: "wf-charging",
+    title: "Multi-Port Power Hubs",
+    description: "Guaranteed power outlets at every seat featuring high-wattage USB-C direct delivery for high-performance laptops and gear.",
+    icon: "Zap",
+    image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&q=80&w=600"
+  },
+  {
+    id: "wf-calm",
+    title: "Calm Focus-Friendly Zones",
+    description: "Intimate corner structures with acoustic baffling designed to block out high decibels, giving you absolute isolation when thinking.",
+    icon: "Sparkles",
+    image: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=600"
+  }
+];
